@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KUUGA: WHITEOUT — Final Judgment</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--ice:#d8e8ec;--red:#ff3449;--gold:#edc76c}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:white;font-family:Rajdhani,Arial,sans-serif}body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#364554,#111a24 70%)}#game{position:relative;width:min(100vw,1280px);aspect-ratio:16/9;max-height:100dvh;overflow:hidden;background:#18232e;box-shadow:0 0 50px #90c4e255,inset 0 0 0 1px #8da8b533}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#overlay{position:absolute;inset:0;pointer-events:none}.topline{position:absolute;top:3.6%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;text-shadow:0 2px 3px #071018}.fighter-name{font:11px 'Press Start 2P',monospace;letter-spacing:.5px}.fighter-name.right{text-align:right}.epithet{font-size:clamp(9px,1.15vw,15px);letter-spacing:4px;color:#bacbd0;margin-top:7px}.meter{position:absolute;top:11%;height:2.25%;background:#0b141dbb;border:2px solid #c9dce0a1;width:40%;transform:skewX(-15deg);overflow:hidden}.meter.left{left:4%}.meter.right{right:4%}.health{height:100%;width:100%;background:linear-gradient(90deg,#9bd7d0,#e8f0d1);transition:width .18s}.meter.right .health{margin-left:auto;background:linear-gradient(90deg,#e9dbd6,#ef9a9a)}.power{position:absolute;top:14.3%;height:5px;width:28%;background:#07121abf}.power.left{left:4%}.power.right{right:4%}.power i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#f34a50,#ffc48b);transition:width .2s}.power.right i{margin-left:auto;background:linear-gradient(90deg,#d8e8ef,#9baec3)}#timer{position:absolute;top:5%;left:50%;transform:translateX(-50%);font:clamp(17px,2.4vw,30px) 'Press Start 2P';text-shadow:0 3px #000;color:#f2f5f3}.round-label{position:absolute;top:16%;left:50%;transform:translateX(-50%);font:9px 'Press Start 2P';letter-spacing:3px;color:#e7eeebaa;white-space:nowrap}.status{position:absolute;top:22%;left:50%;transform:translateX(-50%);font:clamp(15px,3vw,38px) 'Press Start 2P';color:#fff;text-shadow:0 4px #26353e,0 0 18px #fff;white-space:nowrap;opacity:0;transition:opacity .15s}.status.show{opacity:1}.bottom-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:clamp(8px,1.05vw,13px);letter-spacing:2px;color:#e3edf0aa;white-space:nowrap}.screen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#10192299,#111b25bb);pointer-events:auto;text-align:center;padding:20px}.screen.hidden{display:none}.card{max-width:760px;padding:clamp(18px,4vw,42px);border:1px solid #b4d0d455;background:#101c27dd;box-shadow:0 0 60px #abcdda22;backdrop-filter:blur(3px)}.overline{font:9px 'Press Start 2P';letter-spacing:3px;color:#c4d6d8}.title{font:clamp(24px,5.4vw,59px) 'Press Start 2P';line-height:1.25;margin:20px 0 8px;text-shadow:4px 4px #5b1825,0 0 30px #fa344a55}.subtitle{font-size:clamp(17px,2.4vw,27px);letter-spacing:4px;color:#e4e9e4}.versus{display:flex;align-items:center;justify-content:center;gap:22px;margin:25px 0 22px;font:clamp(9px,1.3vw,14px) 'Press Start 2P';line-height:1.9}.versus b{color:#f8535c;font-size:18px}.desc{max-width:570px;margin:auto;color:#bfd0d4;font-size:17px;line-height:1.4}.start{margin-top:24px;padding:15px 22px;border:1px solid #f2d98e;background:#c0323e;color:white;font:11px 'Press Start 2P';cursor:pointer;box-shadow:0 5px #701f2a;pointer-events:auto}.start:active{transform:translateY(3px);box-shadow:0 2px #701f2a}.keys{font-size:13px;color:#a7b8c1;margin-top:15px;line-height:1.7}.result{font:clamp(17px,3vw,32px) 'Press Start 2P';margin:20px;color:#f6d778}.touch{display:none;position:absolute;bottom:5%;left:3%;right:3%;justify-content:space-between;align-items:end;pointer-events:none}.touchgroup{display:flex;gap:7px;pointer-events:auto}.touch button{width:clamp(40px,9vw,64px);height:clamp(40px,9vw,64px);border-radius:50%;border:1px solid #c3d9e077;background:#1b2c39bb;color:white;font:bold 15px Rajdhani;touch-action:none;box-shadow:inset 0 0 12px #a8d3e022}.touch button.special{border-color:#ef8182;color:#ffb7a8}.touch button:active{background:#a13949aa}@media(pointer:coarse){.touch{display:flex}.bottom-hint{bottom:1%}.keys{display:none}}@media(max-height:500px){.card{padding:14px 24px}.versus{margin:12px 0}.start{margin-top:12px}.desc{font-size:14px}}
+</style></head>
+<body><main id="game"><canvas id="c" width="960" height="540" aria-label="Kuuga versus Daguva pixel fighting game"></canvas><div id="overlay"><div class="topline"><div><div class="fighter-name">KUUGA</div><div class="epithet">ULTIMATE FORM</div></div><div class="fighter-name right">N-DAGUVA-ZEBA<div class="epithet">THE WHITE DESTROYER</div></div></div><div class="meter left"><div id="hp1" class="health"></div></div><div class="meter right"><div id="hp2" class="health"></div></div><div class="power left"><i id="sp1"></i></div><div class="power right"><i id="sp2"></i></div><div id="timer">99</div><div class="round-label">FINAL CONFRONTATION · SNOWFIELD</div><div id="status" class="status"></div><div class="bottom-hint">A / D MOVE　·　W JUMP　·　S GUARD　·　J PUNCH　·　K KICK　·　L PYROKINESIS　·　U FINISHER</div></div>
+<div id="intro" class="screen"><div class="card"><div class="overline">2000 · THE FINAL BATTLE</div><div class="title">WHITEOUT</div><div class="subtitle">FINAL JUDGMENT</div><div class="versus"><span>KUUGA<br>ULTIMATE</span><b>VS</b><span>N-DAGUVA-ZEBA<br>UNSTOPPABLE</span></div><p class="desc">The last two warriors face each other in a blinding storm. No escape. No mercy. Only the final blow.</p><button id="start" class="start">ENTER THE WHITEOUT</button><div class="keys">MOVE A / D · J PUNCH · K KICK · L FIRE · U ULTIMATE<br>Hold S to guard. Time your counter just as the enemy strikes.</div></div></div>
+<div id="end" class="screen hidden"><div class="card"><div class="overline">THE STORM FALLS QUIET</div><div id="result" class="result"></div><p class="desc">One final clash. One legend left standing.</p><button id="again" class="start">FIGHT AGAIN</button></div></div>
+<div class="touch"><div class="touchgroup"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">JUMP</button><button data-key="s">GUARD</button></div><div class="touchgroup"><button data-key="j">PUNCH</button><button data-key="k">KICK</button><button class="special" data-key="l">FIRE</button><button class="special" data-key="u">ULT</button></div></div></main>
+<script>
+(() => {
+const canvas=document.querySelector('#c'),ctx=canvas.getContext('2d'),W=960,H=540,ground=430;
+ctx.imageSmoothingEnabled=false;
+const ui={hp1:document.querySelector('#hp1'),hp2:document.querySelector('#hp2'),sp1:document.querySelector('#sp1'),sp2:document.querySelector('#sp2'),timer:document.querySelector('#timer'),status:document.querySelector('#status'),intro:document.querySelector('#intro'),end:document.querySelector('#end'),result:document.querySelector('#result')};
+const keys=new Set();let state='intro',last=0,elapsed=0,wind=0,windTimer=4,shake=0,roundTime=99,messageTimer=0,particles=[],flakes=[],prints=[],blood=[],sparks=[];
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+for(let i=0;i<145;i++)flakes.push({x:rand(0,W),y:rand(0,H),z:rand(.4,1.8),s:rand(1,3)});
+function fighter(name,x,facing,player){return{name,x,y:ground,vx:0,vy:0,facing,hp:100,meter:0,player,action:'idle',timer:0,cd:0,block:false,air:false,flash:0,stun:0,combo:0,lastHit:0,phase:1,fire:0,walk:0}}
+let kuuga,daguva;
+function reset(){kuuga=fighter('kuuga',340,1,true);daguva=fighter('daguva',620,-1,false);roundTime=99;elapsed=0;particles=[];prints=[];blood=[];sparks=[];state='fight';ui.intro.classList.add('hidden');ui.end.classList.add('hidden');say('FIGHT');}
+function say(txt,d=1){ui.status.textContent=txt;ui.status.classList.add('show');messageTimer=d}
+function puff(x,y,color,count=12,power=3){for(let i=0;i<count;i++){let a=rand(0,Math.PI*2),v=rand(.6,power);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.25,.7),max:.7,color,size:rand(2,5),type:'spark'})}}
+function snowBurst(x,y){for(let i=0;i<20;i++)particles.push({x:x+rand(-20,20),y:y+rand(-5,4),vx:rand(-3,3),vy:rand(-5,-1),life:rand(.35,.8),max:.8,color:'#eef8ff',size:rand(3,8),type:'snow'})}
+function impact(att,def,damage,type){if(def.hp<=0)return;let blocked=def.block&&def.facing===-att.facing;
+ if(blocked){damage*=.16;def.meter=Math.min(100,def.meter+13);att.stun=Math.max(att.stun,.22);say('COUNTER BLOCK',.65);puff(def.x+def.facing*18,def.y-42,'#fff1ad',15,4)}
+ else {def.hp=Math.max(0,def.hp-damage);def.meter=Math.min(100,def.meter+damage*.3);att.meter=Math.min(100,att.meter+damage*.18);def.flash=.11;def.stun=type==='fire'?0.04:(type==='ult'?1:.28);def.action=type==='fire'?'burn':'hurt';def.timer=type==='fire'?.5:.38;def.combo++;def.lastHit=elapsed;shake=Math.max(shake,type==='ult'?11:5);snowBurst(def.x,ground-2);puff(def.x,def.y-48,type==='ult'?'#ff3348':'#f2f4ed',type==='ult'?32:15,type==='ult'?7:4);
+ if(type!=='fire'){blood.push({x:def.x+rand(-9,9),y:ground-2,r:rand(2,5),life:rand(4,7),max:7});if(blood.length>48)blood.splice(0,blood.length-48)}
+ if(def.hp<35&&def===daguva&&def.phase===1){def.phase=2;def.meter=100;say('DAGUVA: FINAL PHASE',1.5);puff(def.x,def.y-35,'#f9fbff',45,7)}
+ }
+ if(def.hp<=0)finish(att===kuuga);
+}
+function finish(win){state='over';ui.result.textContent=win?'KUUGA PREVAILS':'DAGUVA DOMINATES';ui.end.classList.remove('hidden');say(win?'FINAL JUDGMENT':'THE WHITEOUT',2)}
+const attacks={punch:{dur:.28,reach:58,damage:7,wind:.075,kind:'punch'},kick:{dur:.4,reach:75,damage:11,wind:.12,kind:'kick'},fire:{dur:.48,reach:260,damage:8,wind:.18,kind:'fire'},ult:{dur:.86,reach:116,damage:30,wind:.3,kind:'ult'}};
+function attack(f,type){let a=attacks[type];if(state!=='fight'||f.hp<=0||f.stun>0||f.cd>0||f.action==='attack')return;if(type==='ult'){if(f.meter<100){if(f.player)say('POWER NOT READY',.65);return}f.meter=0}
+ f.action='attack';f.attack=type;f.timer=a.dur;f.cd=type==='fire'?.9:type==='ult'?1.25:.27;f.hitDone=false;f.attackStarted=elapsed;facingUpdate(f);if(type==='ult'){shake=3;puff(f.x+f.facing*20,f.y-48,'#f23b49',18,4)} }
+function facingUpdate(f){let other=f===kuuga?daguva:kuuga;f.facing=other.x>=f.x?1:-1}
+function inputPlayer(dt){const f=kuuga;if(f.hp<=0)return;let moving=0;if(keys.has('a'))moving--;if(keys.has('d'))moving++;f.block=keys.has('s')&&f.action!=='attack';if(!f.block&&f.action==='block')f.action='idle';if(f.stun<=0&&f.action!=='attack') {f.vx=moving*190;if(moving){f.walk+=dt*11;facingUpdate(f);if(!f.air)f.action='walk'}else{f.vx*=.65;if(f.action==='walk')f.action='idle'}if(keys.has('w')&&!f.air){f.vy=-390;f.air=true;f.action='jump';snowBurst(f.x,ground)}}
+ if(f.block){f.vx*=.35;f.action='block'}
+}
+function ai(dt){let f=daguva,o=kuuga;if(f.hp<=0||f.stun>0||f.action==='attack')return;facingUpdate(f);let distance=Math.abs(o.x-f.x),direction=Math.sign(o.x-f.x);f.block=false;
+ if(f.phase===2&&f.meter>=100&&distance<280&&Math.random()<dt*.9){attack(f,'ult');return}
+ if(distance>102){f.vx=direction*(f.phase===2?115:83);f.action='walk';if(distance>320&&Math.random()<dt*.3){f.vy=-340;f.air=true;f.action='jump'}}else{f.vx=0;let r=Math.random();if(r<dt*(f.phase===2?1.4:.95)){if(f.phase===2&&r<.19)attack(f,'fire');else attack(f,Math.random()<.55?'punch':'kick')}else if(o.action==='attack'&&Math.random()<dt*2.2){f.block=true;f.action='block'}}
+}
+function updateAttack(f,dt){if(f.action!=='attack')return;f.timer-=dt;const a=attacks[f.attack],passed=a.dur-f.timer;if(!f.hitDone&&passed>=a.wind){f.hitDone=true;let o=f===kuuga?daguva:kuuga;facingUpdate(f);let d=Math.abs(o.x-f.x),hit=d<a.reach&&Math.abs(o.y-f.y)<88;
+ if(f.attack==='fire'){puff(f.x+f.facing*40,f.y-50,'#fb3b31',16,3);if(hit){o.fire=.55;impact(f,o,a.damage,'fire');o.fire=.55}}
+ else if(hit){impact(f,o,a.damage,f.attack);if(f.attack==='ult'&&o.hp>0){o.x+=f.facing*28;impact(f,o,9,'ult')}}
+ else if(f.attack==='ult'){puff(f.x+f.facing*85,f.y-45,'#ff4242',18,5)} }
+ if(f.timer<=0){f.action='idle';f.attack=null;facingUpdate(f)} }
+function updateFighter(f,dt){facingUpdate(f);f.cd=Math.max(0,f.cd-dt);f.stun=Math.max(0,f.stun-dt);f.flash=Math.max(0,f.flash-dt);f.fire=Math.max(0,f.fire-dt);if(f.stun>0&&f.action!=='attack'){f.vx*=.8;f.action='hurt'}
+ f.x+=f.vx*dt;f.x=clamp(f.x,110,850);if(f.air){f.y+=f.vy*dt;f.vy+=950*dt;if(f.y>=ground){f.y=ground;f.vy=0;f.air=false;snowBurst(f.x,ground)}}
+ updateAttack(f,dt);if(f.action==='hurt'&&f.stun<=0)f.action='idle';if(f.action==='burn'&&f.timer>0)f.timer-=dt;if(f.action==='burn'&&f.timer<=0)f.action='idle';
+}
+function tick(dt){if(state!=='fight')return;elapsed+=dt;roundTime-=dt;if(roundTime<=0){finish(kuuga.hp>=daguva.hp);return}if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)ui.status.classList.remove('show')}
+ windTimer-=dt;if(windTimer<=0){wind=rand(-1,1);windTimer=rand(3,7)}inputPlayer(dt);ai(dt);updateFighter(kuuga,dt);updateFighter(daguva,dt);
+ let dx=daguva.x-kuuga.x;if(Math.abs(dx)<40&&Math.abs(kuuga.y-daguva.y)<35){let overlap=40-Math.abs(dx);kuuga.x-=Math.sign(dx)*overlap*.5;daguva.x+=Math.sign(dx)*overlap*.5}
+ for(let p of particles){p.x+=(p.vx+wind*24)*dt;p.y+=p.vy*dt;p.vy+=p.type==='snow'?160:20*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);for(let b of blood)b.life-=dt;blood=blood.filter(b=>b.life>0);for(let p of prints)p.life-=dt;prints=prints.filter(p=>p.life>0);shake=Math.max(0,shake-dt*24);
+ ui.hp1.style.width=kuuga.hp+'%';ui.hp2.style.width=daguva.hp+'%';ui.sp1.style.width=kuuga.meter+'%';ui.sp2.style.width=daguva.meter+'%';ui.timer.textContent=Math.ceil(roundTime);
+}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function drawBg(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#263340');g.addColorStop(.55,'#596a76');g.addColorStop(1,'#b9c8cb');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // soft storm silhouettes
+ for(let i=0;i<6;i++){let y=260+i*23;ctx.fillStyle=`rgba(217,231,235,${.04+i*.008})`;ctx.beginPath();ctx.ellipse((i*193+elapsed*wind*9)%1100-70,y,280+i*24,20+i*4,0,0,Math.PI*2);ctx.fill()}
+ // distant dark ridge
+ ctx.fillStyle='#34434e';ctx.beginPath();ctx.moveTo(0,310);for(let x=0;x<=W;x+=50)ctx.lineTo(x,285+Math.sin(x*.021)*19+Math.sin(x*.067)*7);ctx.lineTo(W,ground);ctx.lineTo(0,ground);ctx.fill();
+ // snowfield
+ let groundG=ctx.createLinearGradient(0,ground-5,0,H);groundG.addColorStop(0,'#dce8e9');groundG.addColorStop(.22,'#bfcfd2');groundG.addColorStop(1,'#8fa2aa');ctx.fillStyle=groundG;ctx.fillRect(0,ground,W,H-ground);
+ // irregular drifts and textured wind lines
+ for(let i=0;i<16;i++){let x=(i*83+elapsed*wind*22)%1080-50;ctx.fillStyle=i%2?'#e4edef66':'#63798329';ctx.fillRect(x,ground+14+(i%4)*21,rand(20,60),2)}
+ // low visibility haze
+ let haze=ctx.createLinearGradient(0,150,0,ground+30);haze.addColorStop(0,'#d5e0e533');haze.addColorStop(1,'#e9f2f288');ctx.fillStyle=haze;ctx.fillRect(0,150,W,ground-120);
+}
+function drawFighter(f){let x=Math.round(f.x),y=Math.round(f.y),dir=f.facing,s=1;ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+ // footprint shadows and figure shadow
+ ctx.globalAlpha=.2;ctx.fillStyle='#263743';ctx.fillRect(-19,1,38,4);ctx.globalAlpha=1;
+ if(f.action==='attack'){let t=1-f.timer/(attacks[f.attack]?.dur||1);if(f.attack==='fire'){ctx.shadowBlur=12;ctx.shadowColor='#ff432e';rect(11,-48,Math.min(160,t*180),6,'#ff5a3d');rect(18,-55,Math.min(100,t*130),3,'#ffd28a');ctx.shadowBlur=0}else if(f.attack==='ult'){ctx.shadowBlur=16;ctx.shadowColor='#fa3349';rect(-16,-73,36,45,'#df253c');ctx.shadowBlur=0}}
+ // legs pixel plates
+ let step=f.action==='walk'?Math.sin(f.walk)*5:0;if(f.air)step=-3;
+ rect(-12+step,-29,10,24,f.player?'#151b22':'#d8dfe0');rect(2-step,-29,10,24,f.player?'#1a2027':'#cbd3d5');
+ rect(-15+step,-8,17,7,f.player?'#0d1218':'#444d54');rect(0-step,-8,19,7,f.player?'#0d1218':'#4a5359');
+ // torso silhouette
+ rect(-17,-60,34,32,f.player?'#10151b':'#dce2e2');rect(-20,-57,40,15,f.player?'#171d23':'#c8d0d2');
+ // shoulder armor
+ rect(-25,-59,12,13,f.player?'#171e24':'#e8eceb');rect(13,-59,12,13,f.player?'#171e24':'#e8eceb');
+ // belt and chest detail
+ rect(-14,-39,28,5,f.player?'#ad2536':'#393e42');rect(-5,-42,10,10,f.player?'#f0c95e':'#4e555b');
+ if(f.player){rect(-9,-57,18,3,'#9d2637');rect(-4,-61,8,6,'#c72c40');rect(-12,-34,4,5,'#d3ab4e');rect(8,-34,4,5,'#d3ab4e')}else{rect(-13,-57,26,3,'#454d52');rect(-3,-42,6,4,'#353a3e');rect(-19,-34,5,5,'#6f7778')}
+ // arms and gloves, reach poses
+ let reaching=f.action==='attack'&&(f.attack==='punch'||f.attack==='ult')&&f.timer<.24;let arm= f.action==='attack'&&f.attack==='kick'?0:reaching?14:0;
+ rect(14,-54,10,21,f.player?'#11171d':'#d8dede');rect(16+arm,-40,9,7,f.player?'#252b30':'#bbc4c6');rect(18+arm,-36,10,9,f.player?'#10151b':'#ecefee');
+ rect(-22,-53,9,23,f.player?'#121920':'#d3dadb');rect(-24,-36,12,9,f.player?'#222930':'#bec7c9');
+ // head
+ rect(-12,-79,24,22,f.player?'#141a20':'#e6ebea');rect(-9,-84,18,8,f.player?'#171d23':'#f0f2ef');
+ if(f.player){rect(-12,-74,5,4,'#d92743');rect(7,-74,5,4,'#d92743');rect(-12,-82,24,3,'#b42b3d');rect(-15,-76,4,5,'#d2ab51');rect(11,-76,4,5,'#d2ab51');rect(-3,-70,6,7,'#20252a')}
+ else{rect(-12,-74,24,3,'#50575a');rect(-8,-80,16,3,'#858d8d');rect(-2,-70,5,7,'#a4acad');rect(-16,-78,4,7,'#d1ad68');rect(12,-78,4,7,'#d1ad68')}
+ // guard silhouette
+ if(f.block){rect(12,-69,10,28,f.player?'#343b42':'#f2f4f2');rect(20,-67,5,9,f.player?'#d32e40':'#9fa9ac')}
+ // fire aura does damage without hit stun
+ if(f.fire>0){ctx.globalAlpha=.75;for(let i=0;i<4;i++){let yy=-25-i*9+Math.sin(elapsed*18+i*2)*3;rect(rand(-14,13),yy,rand(4,8),rand(5,10),i%2?'#ff5735':'#ffb448')}ctx.globalAlpha=1}
+ if(f.flash>0){ctx.globalAlpha=.65;ctx.fillStyle='#fff';ctx.fillRect(-23,-84,46,81);ctx.globalAlpha=1}
+ ctx.restore();
+ if(!f.air&&f.action==='walk'&&Math.random()<.08)prints.push({x:f.x,y:ground+2,life:3,max:3});
+}
+function drawParticles(dt){for(let fl of flakes){fl.x+=(wind*85*fl.z-24*fl.z)*dt;fl.y+=fl.z*70*dt;if(fl.x<0)fl.x=W;if(fl.x>W)fl.x=0;if(fl.y>H){fl.y=-4;fl.x=rand(0,W)}}
+ for(let p of prints){ctx.globalAlpha=Math.min(.2,p.life/p.max*.2);rect(p.x-5,p.y,9,3,'#455a64');ctx.globalAlpha=1}
+ for(let b of blood){let a=clamp(b.life/b.max,0,1);ctx.globalAlpha=a*.8;ctx.fillStyle='#8c2732';ctx.beginPath();ctx.ellipse(b.x,b.y,b.r*1.7,b.r*.5,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+ for(let p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);rect(p.x,p.y,p.size,p.size,p.color);ctx.globalAlpha=1}
+ // layered diagonal snowfall, horizontal gust ribbons
+ for(let f of flakes){ctx.globalAlpha=.3+f.z*.35;rect(f.x,f.y,f.s*f.z,f.s*f.z,'#f5fbff');ctx.globalAlpha=1}
+ if(Math.abs(wind)>.45){ctx.globalAlpha=.13;for(let i=0;i<12;i++){let yy=(i*47+elapsed*170)%H;rect((elapsed*wind*110+i*90)%W,yy,rand(35,110),1,'#f7fcff')}ctx.globalAlpha=1}
+}
+function render(dt){ctx.save();if(shake>0)ctx.translate(rand(-shake,shake),rand(-shake,shake));drawBg();drawFighter(kuuga);drawFighter(daguva);drawParticles(dt);let v=ctx.createRadialGradient(W/2,H/2,150,W/2,H/2,600);v.addColorStop(.45,'transparent');v.addColorStop(1,'#101c27aa');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);ctx.restore()}
+function frame(now){let dt=Math.min(.033,(now-last)/1000||0);last=now;tick(dt);render(dt);requestAnimationFrame(frame)}
+const keymap={ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s',' ':'s',j:'j',k:'k',l:'l',u:'u',a:'a',d:'d',w:'w',s:'s'};
+window.addEventListener('keydown',e=>{let k=keymap[e.key]||e.key.toLowerCase();if(['a','d','w','s','j','k','l','u'].includes(k)){e.preventDefault();keys.add(k);if(!e.repeat){if(k==='j')attack(kuuga,'punch');if(k==='k')attack(kuuga,'kick');if(k==='l')attack(kuuga,'fire');if(k==='u')attack(kuuga,'ult')}}if(e.key==='Enter'&&state==='intro')reset();if(e.key==='Enter'&&state==='over')reset()});window.addEventListener('keyup',e=>keys.delete(keymap[e.key]||e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());
+document.querySelectorAll('.touch button').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys.add(k);if(k==='j')attack(kuuga,'punch');if(k==='k')attack(kuuga,'kick');if(k==='l')attack(kuuga,'fire');if(k==='u')attack(kuuga,'ult')});for(const ev of ['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>keys.delete(k))});
+document.querySelector('#start').onclick=reset;document.querySelector('#again').onclick=reset;
+// Draw an evocative frozen arena even before the opening screen is dismissed.
+kuuga=fighter('kuuga',340,1,true);daguva=fighter('daguva',620,-1,false);requestAnimationFrame(frame);
+})();
+</script></body></html>
